@@ -3,7 +3,7 @@ const http = require("http"), fs = require("fs"), path = require("path");
 let Edge = null; try { Edge = require("msedge-tts"); } catch { console.warn("msedge-tts not installed: using browser voices only (run npm install)."); }
 const KEY = process.env.ANTHROPIC_API_KEY, MODEL = process.env.MODEL || "claude-haiku-5-5", PORT = process.env.PORT || 3000, PASS = process.env.APP_PASSWORD;
 if (!KEY) console.warn("Set ANTHROPIC_API_KEY before starting.");
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
 const VOICES = new Set(["es-ES-ElviraNeural", "es-ES-AlvaroNeural", "es-ES-XimenaNeural", "es-MX-DaliaNeural", "es-MX-JorgeNeural"]);
 const json = (res, code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
 const readBody = async req => { let b = ""; for await (const c of req) { b += c; if (b.length > 2e6) break; } return b; };
@@ -18,7 +18,8 @@ async function tts(text, voice, rate) {
 }
 
 http.createServer(async (req, res) => {
-  if (PASS) { // simple password gate (browser asks once, then remembers); any username
+  const open = /^\/(icons\/[\w.-]+|manifest\.json|sw\.js)$/.test(req.url.split("?")[0]); // public: icons/manifest/sw (phones fetch these without the password)
+  if (PASS && !open) { // simple password gate (browser asks once, then remembers); any username
     const given = Buffer.from((req.headers.authorization || "").split(" ")[1] || "", "base64").toString().split(":").slice(1).join(":");
     if (given !== PASS) { res.writeHead(401, { "www-authenticate": 'Basic realm="Tutor"' }); return res.end("Password required"); }
   }

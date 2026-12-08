@@ -15,8 +15,10 @@ button{cursor:pointer}.big,.send,.pill.pri{background:var(--acc);color:#fff;bord
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px}.sc.next{border-color:var(--acc);box-shadow:0 0 0 2px #6d3df033}
 .sc .t{font-weight:600}.sc .g{font-size:13px;color:var(--mut)}.sc .tag{font-size:11px;color:var(--acc)}
-.stage{display:flex;flex-direction:column;align-items:center;gap:6px}#avatar{width:min(200px,45vw);border-radius:24px}
-.tutor-lucia{--skin:#f1c9a5;--hair:#4a2a1c;--shirt:#ff6b9a}.tutor-mateo{--skin:#e6b48c;--hair:#2b2118;--shirt:#2f80ed}.tutor-mateo .long{display:none}
+.stage{display:flex;flex-direction:column;align-items:center;gap:6px}#avatar{width:min(220px,50vw);border-radius:26px;box-shadow:0 8px 24px #0003}
+.tutor-lucia{--skin:#f0c8a6;--hair:#4a2a1c;--shirt:#e8527f;--iris:#8a5a2b;--lip:#c8566a}.tutor-mateo{--skin:#dfae86;--hair:#251a12;--shirt:#2f6fd0;--iris:#4a3420;--lip:#b9715e}.tutor-mateo .long,.tutor-lucia .short{display:none}
+.bob{animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(1.5px)}}@media(prefers-reduced-motion:reduce){.bob,.eye{animation:none}}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px}.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .status{font-size:13px;color:var(--mut);min-height:18px}.listening #halo circle{stroke-opacity:.8;animation:pulse 1.2s infinite}@keyframes pulse{50%{r:92;stroke-opacity:.2}}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .sbar{display:flex;gap:8px;align-items:center;margin:8px 0}.sbar span{flex:1;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sw{font-size:13px;display:flex;gap:4px;align-items:center}.sw input{width:auto}

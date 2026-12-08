@@ -1,0 +1,68 @@
+// Lessons + roleplays. Format: [id, icon, title, goal, "LEVEL type", tutor prompt]. Keep ids stable (progress is saved by id).
+const SCENARIOS = (() => {
+const L = "lesson", R = "roleplay";
+const mk = (lv, ty, id, icon, title, goal, prompt) => ({ id, icon, title, goal, tag: lv + " " + ty, prompt });
+const stepP = "One small step plus a mini-exercise per turn.";
+return [
+// ---------------- A1 ----------------
+mk("A1", L, "l1", "👋", "Lesson 1: Greetings", "Say hello, your name, where you're from", "Teach greetings and introductions step by step (hola, me llamo, soy de, mucho gusto). One tiny step and one tiny exercise per turn."),
+mk("A1", L, "l2", "🔢", "Lesson 2: Numbers & age", "Count to 20, say your age, phone numbers", "Teach numbers 0-20, then tens, and how to say age and a phone number. " + stepP),
+mk("A1", R, "cafe", "☕", "Order at a café", "Order a coffee and something to eat, ask the price", "Roleplay: you are a waiter at a café in Barcelona; the learner is a customer ordering food and drinks and asking for the bill."),
+mk("A1", L, "l3", "👨‍👩‍👧", "Lesson 3: Family & friends", "Describe the people in your life", "Teach family vocabulary, ser vs tener, and simple descriptions. " + stepP),
+mk("A1", L, "l4", "📅", "Lesson 4: Days, months & time", "Say the date and what time it is", "Teach days of the week, months, the date, and telling the time (son las tres y media). " + stepP),
+mk("A1", L, "l5", "🎨", "Lesson 5: Colours & things", "Describe objects: colour, size, where it is", "Teach colours, common objects, gender and plural of nouns, and adjective agreement. " + stepP),
+mk("A1", L, "l6", "🍎", "Lesson 6: Food & drink", "Say what you like to eat and drink", "Teach common food and drink vocabulary with 'me gusta / no me gusta / quiero'. " + stepP),
+mk("A1", L, "l7", "🔤", "Lesson 7: Regular verbs (-ar)", "Use hablar, trabajar, vivir in the present", "Teach present tense of regular -ar, then -er and -ir verbs, with personal pronouns. " + stepP),
+mk("A1", L, "l8", "⚖️", "Lesson 8: Ser vs estar", "Choose the right 'to be'", "Teach ser vs estar with clear simple rules (identity/origin vs state/location) and lots of short examples. " + stepP),
+mk("A1", R, "hotel", "🏨", "Hotel check-in", "Check in, ask about breakfast and wifi", "Roleplay: you are a receptionist at a hotel in Madrid; the learner is checking in and asks about breakfast, wifi and checkout time."),
+mk("A1", R, "party", "🎉", "Meet people at a party", "Introduce yourself and make friends", "Roleplay: you are a friendly stranger at a party; ask the learner their name, origin, job and hobbies, and introduce yourself."),
+mk("A1", R, "taxi", "🚕", "Take a taxi", "Give an address and ask the price", "Roleplay: you are a taxi driver in Valencia; the learner gives a destination, asks how long it takes and how much it costs."),
+mk("A1", R, "restres", "🍽️", "Book a restaurant table", "Reserve a table for a number of people", "Roleplay: you answer the phone at a restaurant; the learner wants to book a table (day, time, number of people, name)."),
+mk("A1", L, "l9", "📍", "Lesson 9: Where is it?", "Places and prepositions (en, a, al lado de)", "Teach location prepositions and town vocabulary (banco, farmacia, plaza). " + stepP),
+// ---------------- A2 ----------------
+mk("A2", R, "dir", "🗺️", "Ask for directions", "Find the metro, a pharmacy, a street", "Roleplay: you are a passer-by in Barcelona; the learner is lost and asks for directions."),
+mk("A2", R, "shop", "🛒", "At the market", "Buy fruit and vegetables, quantities, prices", "Roleplay: you are a stallholder at a market; the learner buys groceries."),
+mk("A2", R, "neigh", "🏠", "Meet a neighbour", "Small talk with someone in your building", "Roleplay: you are a friendly neighbour in the learner's building; make small talk."),
+mk("A2", L, "l10", "⏪", "Lesson 10: Past tense (pretérito)", "Say what you did yesterday", "Teach the pretérito indefinido of regular verbs and common irregulars (ir, ser, hacer, tener) through talk about yesterday and last weekend. " + stepP),
+mk("A2", L, "l11", "🔜", "Lesson 11: Future plans (ir a)", "Talk about plans and the weekend", "Teach 'ir a + infinitive' and future time words (mañana, el próximo mes). " + stepP),
+mk("A2", L, "l12", "⏰", "Lesson 12: Daily routine", "Reflexive verbs: me levanto, me ducho", "Teach reflexive verbs through describing a daily routine. " + stepP),
+mk("A2", L, "l13", "❤️", "Lesson 13: Likes with gustar", "gustar, encantar, interesar", "Teach gustar-type verbs (me gusta/gustan, le/te...) with hobbies. " + stepP),
+mk("A2", L, "l14", "📏", "Lesson 14: Comparisons", "más que, menos que, tan como, el mejor", "Teach comparatives and superlatives, comparing cities, people and things. " + stepP),
+mk("A2", R, "clothes", "👕", "Clothes shop", "Ask for sizes, colours and try things on", "Roleplay: you are a shop assistant in a clothes shop; the learner looks for clothes, asks sizes, colours and prices."),
+mk("A2", R, "train", "🚆", "Buy a train ticket", "Tickets, times, platforms", "Roleplay: you work at a Renfe ticket counter; the learner buys a ticket (destination, time, single/return, platform)."),
+mk("A2", R, "callbook", "📞", "Phone call to book", "Book an appointment by phone", "Roleplay: you are a receptionist; the learner phones to book an appointment (dentist, hairdresser or similar) and must spell their name and give a number."),
+mk("A2", R, "pharm", "💊", "At the pharmacy", "Describe a small problem, buy medicine", "Roleplay: you are a pharmacist; the learner has a cold, headache or stomach ache and asks what to take."),
+mk("A2", R, "super", "🧺", "Supermarket & checkout", "Find items, pay, bag and receipt", "Roleplay: you are a supermarket employee and cashier; the learner asks where products are and pays."),
+mk("A2", R, "plans", "🎬", "Make plans with a friend", "Invite, accept, suggest another time", "Roleplay: you are a friend; arrange to do something this weekend (cinema, dinner, hiking); negotiate day and time."),
+mk("A2", L, "l15", "☀️", "Lesson 15: Weather & seasons", "Talk about the weather and travel", "Teach weather phrases (hace calor, llueve), seasons and clothing. " + stepP),
+// ---------------- B1 ----------------
+mk("B1", R, "doc", "🩺", "Doctor's appointment", "Describe symptoms, understand advice", "Roleplay: you are a doctor; the learner describes symptoms."),
+mk("B1", R, "flat", "🔑", "Renting a flat", "Ask questions and negotiate", "Roleplay: you are a landlord showing a flat; the learner asks questions and negotiates."),
+mk("B1", R, "sepe", "🧾", "At the unemployment office", "Handle a paperwork appointment (SEPE)", "Roleplay: you are a clerk at the Spanish unemployment office (SEPE); the learner has an appointment and must give personal details and answer questions about their work history."),
+mk("B1", L, "l16", "🎞️", "Lesson 16: Pretérito vs imperfecto", "Tell stories: what happened vs how it was", "Teach the contrast between pretérito indefinido and imperfecto through telling a short story and describing childhood. " + stepP),
+mk("B1", L, "l17", "✅", "Lesson 17: Pretérito perfecto", "He comido, ¿has estado en...?", "Teach the pretérito perfecto (he/has/ha + participle), irregular participles, and experiences with ya/todavía no. " + stepP),
+mk("B1", L, "l18", "👉", "Lesson 18: Commands", "Give instructions and advice (imperativo)", "Teach affirmative and negative imperatives (tú and usted) via recipes and directions. " + stepP),
+mk("B1", L, "l19", "🔀", "Lesson 19: Por vs para", "Finally understand por and para", "Teach por vs para with clear categories and many short contrast examples. " + stepP),
+mk("B1", L, "l20", "🔗", "Lesson 20: Object pronouns", "Lo, la, le, me: stop repeating nouns", "Teach direct and indirect object pronouns, their position, and le->se lo. " + stepP),
+mk("B1", R, "bank", "🏦", "Open a bank account", "Documents, fees, cards", "Roleplay: you are a bank employee; the learner wants to open an account and asks about fees, cards and documents (NIE, padrón)."),
+mk("B1", R, "complain", "😤", "Complain in a restaurant", "Politely complain and ask for a solution", "Roleplay: you are a waiter; the learner has a problem (wrong dish, cold food, wrong bill) and complains politely."),
+mk("B1", R, "hair", "💈", "At the hairdresser", "Say exactly what you want", "Roleplay: you are a hairdresser; the learner explains the haircut/colour they want and chats."),
+mk("B1", R, "contract", "📶", "Internet or phone contract", "Compare plans, ask about conditions", "Roleplay: you are a salesperson for a phone/internet company; the learner compares plans and asks about price, contract length and cancellation."),
+mk("B1", R, "trip", "✈️", "Tell about a trip", "Describe a past trip with details", "Roleplay: you are a curious friend; ask the learner about a recent trip (where, with whom, what happened) and react naturally."),
+mk("B1", R, "gym", "🏋️", "Join a gym", "Memberships, schedules, rules", "Roleplay: you are a gym receptionist; the learner asks about memberships, opening hours and classes."),
+mk("B1", R, "padron", "🏛️", "Register at the town hall", "Empadronamiento paperwork", "Roleplay: you are an official at the ayuntamiento; the learner wants to register (empadronarse) and must give documents and details."),
+// ---------------- B2 ----------------
+mk("B2", R, "job", "💼", "Job interview", "Talk about your experience and skills", "Roleplay: you are an interviewer for a marketing job; interview the learner."),
+mk("B2", R, "debate", "⚖️", "Debate: remote work", "Defend an opinion and respond to counter-arguments", "Roleplay: debate whether remote work is better than office work; take the opposite side from the learner and argue politely."),
+mk("B2", L, "l21", "💭", "Lesson 21: Subjunctive intro", "Espero que, quiero que, es importante que", "Teach the present subjunctive: formation and the first triggers (wishes, advice, emotions). " + stepP),
+mk("B2", L, "l22", "🎯", "Lesson 22: Subjunctive triggers", "Cuando, para que, aunque, no creo que", "Teach more subjunctive triggers and indicative vs subjunctive contrasts (creo que / no creo que). " + stepP),
+mk("B2", L, "l23", "🌈", "Lesson 23: Conditional & si-clauses", "Hypotheticals: si tuviera..., yo haría...", "Teach the conditional and imperfect subjunctive in si-clauses with realistic and unreal situations. " + stepP),
+mk("B2", L, "l24", "🧩", "Lesson 24: Connectors", "Sin embargo, por lo tanto, aun así", "Teach discourse connectors to structure opinions and arguments, using short written and spoken tasks. " + stepP),
+mk("B2", L, "l25", "🗣️", "Lesson 25: Reported speech", "Dijo que..., me preguntó si...", "Teach reported speech and the tense shifts that go with it. " + stepP),
+mk("B2", R, "salary", "💶", "Negotiate a salary", "Argue your value, discuss conditions", "Roleplay: you are an HR manager making a job offer; the learner negotiates salary, holidays and remote days."),
+mk("B2", R, "dispute", "🏚️", "Dispute with a landlord", "Deposit, repairs, firm but polite", "Roleplay: you are a landlord who is slow to repair things and reluctant to return the deposit; the learner argues firmly but politely."),
+mk("B2", R, "news", "📰", "Discuss the news", "Give opinions on current events", "Roleplay: you are a colleague chatting about a current news topic; ask the learner's opinion, disagree sometimes, and ask for justification."),
+mk("B2", R, "customer", "📣", "Complain to a company", "Call customer service about a faulty product", "Roleplay: you are a customer-service agent; the learner has a faulty product or a wrong charge and demands a refund or fix."),
+mk("B2", R, "present", "🎤", "Present to colleagues", "Short presentation and Q&A", "Roleplay: you are a colleague listening to the learner give a short work presentation; then ask challenging questions."),
+];
+})();

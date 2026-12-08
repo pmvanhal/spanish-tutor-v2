@@ -6,20 +6,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 // ---------- Content: study plan + roleplays ----------
 const FREE = { id: "free", icon: "🎙️", title: "Free talk", goal: "Chat about anything you like", tag: "Any level", prompt: "Have a relaxed chat about whatever the learner wants. Start by asking how their day is going." };
-const SCENARIOS = [
-  { id: "l1", icon: "👋", title: "Lesson 1: Greetings", goal: "Say hello, your name, where you're from", tag: "A1 lesson", prompt: "Teach greetings and introductions step by step (hola, me llamo, soy de, mucho gusto). One tiny step and one tiny exercise per turn." },
-  { id: "l2", icon: "🔢", title: "Lesson 2: Numbers & age", goal: "Count to 20, say your age, phone numbers", tag: "A1 lesson", prompt: "Teach numbers 0-20, then tens, and how to say age and a phone number. One small step plus a mini-exercise per turn." },
-  { id: "cafe", icon: "☕", title: "Order at a café", goal: "Order a coffee and something to eat, ask the price", tag: "A1 roleplay", prompt: "Roleplay: you are a waiter at a café in Barcelona; the learner is a customer ordering food and drinks and asking for the bill." },
-  { id: "l3", icon: "👨‍👩‍👧", title: "Lesson 3: Family & friends", goal: "Describe the people in your life", tag: "A1 lesson", prompt: "Teach family vocabulary, ser vs tener, and simple descriptions. One small step plus a mini-exercise per turn." },
-  { id: "dir", icon: "🗺️", title: "Ask for directions", goal: "Find the metro, a pharmacy, a street", tag: "A2 roleplay", prompt: "Roleplay: you are a passer-by in Barcelona; the learner is lost and asks for directions." },
-  { id: "shop", icon: "🛒", title: "At the market", goal: "Buy fruit and vegetables, quantities, prices", tag: "A2 roleplay", prompt: "Roleplay: you are a stallholder at a market; the learner buys groceries." },
-  { id: "neigh", icon: "🏠", title: "Meet a neighbour", goal: "Small talk with someone in your building", tag: "A2 roleplay", prompt: "Roleplay: you are a friendly neighbour in the learner's building; make small talk." },
-  { id: "doc", icon: "🩺", title: "Doctor's appointment", goal: "Describe symptoms, understand advice", tag: "B1 roleplay", prompt: "Roleplay: you are a doctor; the learner describes symptoms." },
-  { id: "flat", icon: "🔑", title: "Renting a flat", goal: "Ask questions and negotiate", tag: "B1 roleplay", prompt: "Roleplay: you are a landlord showing a flat; the learner asks questions and negotiates." },
-  { id: "sepe", icon: "🧾", title: "At the unemployment office", goal: "Handle a paperwork appointment (SEPE)", tag: "B1 roleplay", prompt: "Roleplay: you are a clerk at the Spanish unemployment office (SEPE); the learner has an appointment and must give personal details and answer questions about their work history." },
-  { id: "job", icon: "💼", title: "Job interview", goal: "Talk about your experience and skills", tag: "B2 roleplay", prompt: "Roleplay: you are an interviewer for a marketing job; interview the learner." },
-  { id: "debate", icon: "⚖️", title: "Debate: remote work", goal: "Defend an opinion politely", tag: "B2 debate", prompt: "Debate remote vs office work; take the opposite side of the learner politely." },
-];
+// SCENARIOS (lessons + roleplays) live in lessons.js
 const byId = id => id === "free" ? FREE : SCENARIOS.find(s => s.id === id);
 const TUTORS = { lucia: { name: "Lucía", persona: "Lucía, a warm, patient female Spanish teacher", voice: { "Spain (Castilian)": "es-ES-ElviraNeural", "Latin American (neutral)": "es-MX-DaliaNeural" } },
   mateo: { name: "Mateo", persona: "Mateo, a relaxed, funny male Spanish teacher", voice: { "Spain (Castilian)": "es-ES-AlvaroNeural", "Latin American (neutral)": "es-MX-JorgeNeural" } } };
@@ -44,12 +31,19 @@ function setAvatar() { $("#avatar").setAttribute("class", "tutor-" + settings.tu
 
 // ---------- Home ----------
 function minutesToday() { return Math.round((stats.days[today()] || 0) / 60); }
+let homeFilter = load("homeFilter", "All");
 function renderHome() {
   const h = new Date().getHours(); $("#greet").textContent = (h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches") + "!";
   const m = minutesToday(), g = +settings.goal; $("#ring").style.setProperty("--p", Math.min(100, m / g * 100) + "%"); $("#ringTxt").textContent = m;
   $("#goalTxt").textContent = `${m >= g ? "Daily goal reached 🎉" : `${g - m} min to your daily goal`} · ${streak()}-day streak · ${stats.xp} XP`;
   const next = SCENARIOS.find(s => !done[s.id]);
-  $("#cards").innerHTML = SCENARIOS.map(s => `<button class="sc ${next && s.id === next.id ? "next" : ""}" data-id="${s.id}"><span class="tag">${done[s.id] ? "✓ done · " : next && s.id === next.id ? "★ up next · " : ""}${s.tag}</span><span class="t">${s.icon} ${esc(s.title)}</span><span class="g">${esc(s.goal)}</span></button>`).join("");
+  const FILTERS = ["All", "A1", "A2", "B1", "B2", "Lessons", "Roleplays"];
+  $("#filters").innerHTML = FILTERS.map(f => `<button class="chip ${f === homeFilter ? "on" : ""}" data-f="${f}">${f}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { homeFilter = b.dataset.f; save("homeFilter", homeFilter); renderHome(); });
+  const card = s => `<button class="sc ${next && s.id === next.id ? "next" : ""}" data-id="${s.id}"><span class="tag">${done[s.id] ? "✓ done · " : next && s.id === next.id ? "★ up next · " : ""}${s.tag}</span><span class="t">${s.icon} ${esc(s.title)}</span><span class="g">${esc(s.goal)}</span></button>`;
+  const shown = SCENARIOS.filter(s => homeFilter === "All" || s.tag.startsWith(homeFilter + " ") || (homeFilter === "Lessons" && s.tag.endsWith("lesson")) || (homeFilter === "Roleplays" && s.tag.endsWith("roleplay")));
+  let html = ""; for (const lv of ["A1", "A2", "B1", "B2"]) { const g = shown.filter(s => s.tag.startsWith(lv + " ")); if (g.length) html += `<h2>${lv} · ${g.filter(s => done[s.id]).length}/${g.length} done</h2><div class="grid">${g.map(card).join("")}</div>`; }
+  $("#cards").innerHTML = html;
   document.querySelectorAll(".sc").forEach(b => b.onclick = () => startSession(b.dataset.id));
   $("#resume").hidden = !lastSession;
 }
@@ -75,7 +69,12 @@ const parse = raw => { try { return JSON.parse(raw.slice(raw.indexOf("{"), raw.l
 // ---------- Avatar + audio ----------
 let actx, analyser, audioEl, mouthRaf, speaking = false, fallbackTimer;
 function setMouth(open) { // open 0..1
-  const y = 140 + open * 4, low = 128 + 12 + open * 30; $("#mouth").setAttribute("d", `M84 128 Q100 ${y} 116 128 Q100 ${low} 84 128 Z`); }
+  const g = open * 13, inner = `M86 150 Q100 148 114 150 Q100 ${150 + g * 2} 86 150Z`;
+  $("#mouth").setAttribute("d", inner); $("#mclipP").setAttribute("d", inner);
+  $("#lipLow").setAttribute("d", `M85 150 Q100 ${150 + g * 2} 115 150 Q100 ${150 + g * 2 + 10} 85 150Z`);
+  $("#teeth").setAttribute("height", Math.min(g * 0.9, 5)); $("#tongue").setAttribute("cy", 152 + g * 1.3);
+  $("#head").setAttribute("transform", `translate(0 ${(open * 1.6).toFixed(2)}) rotate(${(Math.sin(performance.now() / 900) * open * 1.2).toFixed(2)} 100 180)`);
+  $("#brows").setAttribute("transform", `translate(0 ${(-open * 1.5).toFixed(2)})`); }
 function status(t, cls) { $("#status").textContent = t; $("#avatar").classList.toggle("listening", cls === "listen"); }
 function stopSpeaking() { speaking = false; clearInterval(fallbackTimer); cancelAnimationFrame(mouthRaf); if (audioEl) { audioEl.pause(); audioEl.src = ""; } window.speechSynthesis?.cancel(); setMouth(0); }
 function lipSyncAudio() {

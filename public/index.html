@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi Tutor de Español</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5b2bd9"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🇪🇸 Mi Tutor</h1><nav>
+<button data-tab="home" class="on">Home</button><button data-tab="vocab">Vocab</button><button data-tab="progress">Progress</button><button data-tab="settings">Settings</button></nav></header>
+<main>
+<section id="home" class="tab on">
+ <div class="hero"><div><div class="hi" id="greet"></div><div class="sub" id="goalTxt"></div></div><div class="ring" id="ring"><b id="ringTxt">0</b><small>min</small></div></div>
+ <div class="row"><button class="big" id="freeTalk">🎙️ Free talk</button><button class="big alt" id="resume" hidden>↩ Resume</button></div>
+ <h2>Study plan &amp; roleplays</h2><div id="cards"></div>
+</section>
+<section id="session" class="tab">
+ <div class="stage">
+  <svg id="avatar" viewBox="0 0 200 220" class="tutor-lucia" aria-label="Tutor">
+   <defs><radialGradient id="bg" cx="50%" cy="40%"><stop offset="0" stop-color="#7f5af0"/><stop offset="1" stop-color="#3a1d9e"/></radialGradient></defs>
+   <rect width="200" height="220" rx="24" fill="url(#bg)"/>
+   <g id="halo"><circle cx="100" cy="105" r="86" fill="none" stroke="#fff" stroke-opacity=".0" stroke-width="3"/></g>
+   <path class="hairback long" d="M38 110 C34 40 166 40 162 110 L168 190 L32 190 Z" fill="var(--hair)"/>
+   <path class="shirt" d="M30 220 C34 170 70 160 100 160 C130 160 166 170 170 220 Z" fill="var(--shirt)"/>
+   <rect x="88" y="140" width="24" height="26" rx="8" fill="var(--skin)"/>
+   <ellipse cx="100" cy="100" rx="48" ry="54" fill="var(--skin)"/>
+   <path class="fringe" d="M50 92 C48 46 152 46 150 92 C132 78 118 66 100 62 C84 70 66 82 50 92 Z" fill="var(--hair)"/>
+   <g id="eyes"><ellipse cx="80" cy="102" rx="6" ry="7.5" fill="#222" class="eye"/><ellipse cx="120" cy="102" rx="6" ry="7.5" fill="#222" class="eye"/>
+    <circle cx="82" cy="99" r="2" fill="#fff"/><circle cx="122" cy="99" r="2" fill="#fff"/></g>
+   <path id="brows" d="M70 88 Q80 82 90 87 M110 87 Q120 82 130 88" stroke="var(--hair)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+   <circle cx="68" cy="120" r="8" fill="#ff8a8a" opacity=".35"/><circle cx="132" cy="120" r="8" fill="#ff8a8a" opacity=".35"/>
+   <path id="mouth" d="M84 128 Q100 140 116 128 Q100 140 84 128 Z" fill="#7a1d2b" stroke="#7a1d2b" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <div class="status" id="status">Ready</div>
+ </div>
+ <div class="sbar"><button id="back" title="Leave">←</button><span id="sTitle"></span><label class="sw"><input type="checkbox" id="hands" checked> hands-free</label><button id="end" class="pill">End &amp; feedback</button></div>
+ <div id="log"></div>
+ <div id="sugg"></div>
+ <form id="form"><button type="button" id="mic" title="Hold a conversation: tap to talk">🎤</button><input id="input" autocomplete="off" placeholder="Habla o escribe en español…"><button class="send">Send</button></form>
+ <div id="live"></div>
+</section>
+<section id="summary" class="tab"><div id="sumBody"></div></section>
+<section id="vocab" class="tab"><div class="bar"><button id="review" class="big">Review due cards</button><span id="due"></span></div><div id="card"></div><ul id="words"></ul></section>
+<section id="progress" class="tab"><div id="stats"></div><h2>Last 7 days (minutes)</h2><div id="chart"></div><h2>What I remember about you</h2><ul id="mem"></ul></section>
+<section id="settings" class="tab">
+ <label>Tutor <select id="tutor"><option value="lucia">Lucía (warm, patient)</option><option value="mateo">Mateo (relaxed, funny)</option></select></label>
+ <label>Level <select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+ <label>Spanish variant <select id="variant"><option value="Spain (Castilian)">Spain (Castilian)</option><option value="Latin American (neutral)">Latin American</option></select></label>
+ <label>Correction tone <select id="tone"><option value="soft">Soft</option><option value="balanced">Balanced</option><option value="strict">Strict</option></select></label>
+ <label>English help <select id="english"><option value="often, explaining new words and grammar in short English">often (beginner)</option><option value="only when I am stuck">only when stuck</option><option value="never">never</option></select></label>
+ <label>Tutor voice <select id="voiceMode"><option value="auto">Natural neural voice (free, via server)</option><option value="browser">Browser voice only</option><option value="off">Silent</option></select></label>
+ <label>Speaking speed <select id="rate"><option value="-15%">Slow</option><option value="default">Normal</option><option value="+10%">Fast</option></select></label>
+ <label>Daily goal (minutes) <select id="goal"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
+ <button id="resetAll" class="pill">Reset all progress</button>
+</section>
+</main><script src="app.js"></script></body></html>

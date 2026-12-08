@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi Tutor de Español</title><link rel="manifest" href="/manifest.json" crossorigin="use-credentials"><meta name="theme-color" content="#5b2bd9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Tutor"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="/icons/icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
 <header><h1>🇪🇸 Mi Tutor</h1><nav>
-<button data-tab="home" class="on">Home</button><button data-tab="vocab">Vocab</button><button data-tab="progress">Progress</button><button data-tab="settings">Settings</button></nav></header>
+<button data-tab="home" class="on">Home</button><button data-tab="vocab">Vocab</button><button data-tab="grammar">Grammar</button><button data-tab="progress">Progress</button><button data-tab="settings">Settings</button></nav></header>
 <main>
 <section id="home" class="tab on">
  <div class="hero"><div><div class="hi" id="greet"></div><div class="sub" id="goalTxt"></div></div><div class="ring" id="ring"><b id="ringTxt">0</b><small>min</small></div></div>
@@ -10,79 +10,34 @@
 </section>
 <section id="session" class="tab">
  <div class="stage">
-  <svg id="avatar" viewBox="0 0 200 240" class="tutor-lucia" aria-label="Tutor">
-   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6cf5"/><stop offset="1" stop-color="#2f1a86"/></linearGradient>
-    <radialGradient id="hl" cx="42%" cy="34%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
-    <linearGradient id="neckSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient>
-    <radialGradient id="blush"><stop offset="0" stop-color="#ff6f7d" stop-opacity=".38"/><stop offset="1" stop-color="#ff6f7d" stop-opacity="0"/></radialGradient>
-    <radialGradient id="iris" cx="40%" cy="35%" r="70%"><stop offset="0" style="stop-color:var(--iris)"/><stop offset="1" stop-color="#1b1008"/></radialGradient>
-    <clipPath id="eyeL"><path d="M67 108 Q78 98.5 89 108 Q78 116.5 67 108Z"/></clipPath>
-    <clipPath id="eyeR"><path d="M111 108 Q122 98.5 133 108 Q122 116.5 111 108Z"/></clipPath>
-    <clipPath id="faceClip"><path d="M54 108 C54 68 76 50 100 50 C124 50 146 68 146 108 C146 142 130 177 100 181 C70 177 54 142 54 108Z"/></clipPath><clipPath id="mclip"><path id="mclipP" d="M86 150 Q100 148 114 150 Q100 150 86 150Z"/></clipPath>
-   </defs>
-   <rect width="200" height="240" rx="26" fill="url(#bg)"/>
-   <circle cx="30" cy="50" r="34" fill="#fff" opacity=".06"/><circle cx="176" cy="84" r="26" fill="#fff" opacity=".05"/><circle cx="158" cy="30" r="14" fill="#fff" opacity=".07"/>
-   <g id="halo"><circle cx="100" cy="115" r="92" fill="none" stroke="#fff" stroke-opacity=".0" stroke-width="3"/></g>
-   <g id="bob" class="bob">
-    <path class="hairback long" d="M40 112 C32 36 168 36 160 112 L172 214 L28 214 Z" fill="var(--hair)"/>
-    <path class="shirt" d="M18 240 C22 194 62 180 100 184 C138 180 178 194 182 240Z" fill="var(--shirt)"/>
-    <path d="M18 240 C22 194 62 180 100 184 C138 180 178 194 182 240Z" fill="url(#sh)"/>
-    <rect x="87" y="146" width="26" height="42" rx="10" fill="var(--skin)"/>
-    <rect x="87" y="146" width="26" height="42" rx="10" fill="url(#neckSh)"/>
-    <path d="M82 183 Q100 190 118 183 L100 212Z" fill="var(--skin)"/><path d="M82 183 Q100 190 118 183 L100 212Z" fill="url(#neckSh)" opacity=".6"/>
-    <g id="head">
-     <ellipse cx="53" cy="112" rx="7" ry="12" fill="var(--skin)"/><ellipse cx="147" cy="112" rx="7" ry="12" fill="var(--skin)"/>
-     <ellipse cx="53" cy="112" rx="3" ry="7" fill="#000" opacity=".1"/><ellipse cx="147" cy="112" rx="3" ry="7" fill="#000" opacity=".1"/>
-     <path id="face" d="M54 108 C54 68 76 50 100 50 C124 50 146 68 146 108 C146 142 130 177 100 181 C70 177 54 142 54 108Z" fill="var(--skin)"/>
-     <path d="M54 108 C54 68 76 50 100 50 C124 50 146 68 146 108 C146 142 130 177 100 181 C70 177 54 142 54 108Z" fill="url(#hl)"/>
-     <path d="M54 120 C58 160 78 178 100 181 C122 178 142 160 146 120 C140 150 124 170 100 172 C76 170 60 150 54 120Z" fill="#000" opacity=".07"/>
-     <ellipse cx="70" cy="128" rx="14" ry="10" fill="url(#blush)"/><ellipse cx="130" cy="128" rx="14" ry="10" fill="url(#blush)"/>
-     <path d="M100 110 Q95 132 90 139 Q100 145 110 139 Q105 132 100 110Z" fill="#000" opacity=".07"/>
-     <path d="M99 110 Q97 126 96 134" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round" fill="none"/>
-     <ellipse cx="95" cy="140" rx="2.4" ry="1.4" fill="#000" opacity=".28"/><ellipse cx="105" cy="140" rx="2.4" ry="1.4" fill="#000" opacity=".28"/>
-     <path class="short" clip-path="url(#faceClip)" d="M60 156 C64 176 82 183 100 183 C118 183 136 176 140 156 C134 170 120 176 100 176 C80 176 66 170 60 156Z" fill="var(--hair)" opacity=".28"/>
-     <g id="eyes">
-      <g class="eye"><path d="M67 108 Q78 98.5 89 108 Q78 116.5 67 108Z" fill="#fbf7f4"/>
-       <g clip-path="url(#eyeL)"><circle class="iris" cx="78" cy="108" r="5.6" fill="url(#iris)"/><circle class="pupil" cx="78" cy="108" r="2.4" fill="#0a0604"/><circle cx="80" cy="105.8" r="1.5" fill="#fff"/></g>
-       <path d="M67 108 Q78 98.5 89 108" stroke="#1a0f0a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M67 108 L64.5 105.5 M70 104.5 L68.5 101.5" stroke="#1a0f0a" stroke-width="1.2" stroke-linecap="round"/></g>
-      <g class="eye"><path d="M111 108 Q122 98.5 133 108 Q122 116.5 111 108Z" fill="#fbf7f4"/>
-       <g clip-path="url(#eyeR)"><circle class="iris" cx="122" cy="108" r="5.6" fill="url(#iris)"/><circle class="pupil" cx="122" cy="108" r="2.4" fill="#0a0604"/><circle cx="124" cy="105.8" r="1.5" fill="#fff"/></g>
-       <path d="M111 108 Q122 98.5 133 108" stroke="#1a0f0a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M133 108 L135.5 105.5 M130 104.5 L131.5 101.5" stroke="#1a0f0a" stroke-width="1.2" stroke-linecap="round"/></g>
-     </g>
-     <path id="brows" d="M66 93 Q78 86 91 91 M109 91 Q122 86 134 93" stroke="var(--hair)" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-     <path id="mouth" d="M86 150 Q100 148 114 150 Q100 150 86 150Z" fill="#5a1220"/>
-     <g clip-path="url(#mclip)"><rect id="teeth" x="86" y="148" width="28" height="0" fill="#fffdf9"/><ellipse id="tongue" cx="100" cy="152" rx="10" ry="4" fill="#d9606b"/></g>
-     <path id="lipUp" d="M84 150 Q92 142 100 144.5 Q108 142 116 150 Q100 148 84 150Z" style="fill:var(--lip)"/>
-     <path id="lipLow" d="M85 150 Q100 150 115 150 Q100 160 85 150Z" style="fill:var(--lip)"/><path d="M89 156.5 Q100 159 111 156.5" stroke="#fff" stroke-opacity=".25" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-     <path class="hairfront long" d="M50 108 C42 50 92 34 112 44 C134 48 154 68 150 108 C144 82 128 64 102 62 C84 64 62 80 50 108Z" fill="var(--hair)"/>
-     <path class="hairfront long" d="M70 56 Q96 40 128 56" stroke="#fff" stroke-opacity=".16" stroke-width="3" fill="none" stroke-linecap="round"/>
-     <path class="hairfront short" d="M52 104 C44 48 78 32 104 34 C132 34 156 52 148 104 C146 84 136 70 114 64 C98 70 70 66 52 104Z" fill="var(--hair)"/>
-     <path class="hairfront short" d="M72 50 Q100 38 132 54" stroke="#fff" stroke-opacity=".14" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </g>
-   </g>
-  </svg>
+  <div id="avatar" class="photo" aria-label="Tutor"><img id="avImg" alt="" width="256" height="256"><div id="mouthOv"></div></div>
   <div class="status" id="status">Ready</div>
  </div>
- <div class="sbar"><button id="back" title="Leave">←</button><span id="sTitle"></span><label class="sw"><input type="checkbox" id="hands" checked> hands-free</label><button id="end" class="pill">End &amp; feedback</button></div>
+ <div class="sbar"><button id="back" title="Leave">←</button><span id="sTitle"></span><label class="sw"><input type="checkbox" id="hands" checked> hands-free</label><select id="speedQ" class="spd" title="Voice speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button id="end" class="pill">End &amp; feedback</button></div>
  <div id="log"></div>
  <div id="sugg"></div>
  <form id="form"><button type="button" id="mic" title="Hold a conversation: tap to talk">🎤</button><input id="input" autocomplete="off" placeholder="Habla o escribe en español…"><button class="send">Send</button></form>
  <div id="live"></div>
 </section>
 <section id="summary" class="tab"><div id="sumBody"></div></section>
-<section id="vocab" class="tab"><div class="bar"><button id="review" class="big">Review due cards</button><span id="due"></span></div><div id="card"></div><ul id="words"></ul></section>
+<section id="vocab" class="tab">
+ <div class="vstats" id="vstats"></div>
+ <div class="bar"><button id="review" class="big">Review</button><button id="enrich" class="pill">✨ Fill in details</button><button id="addBtn" class="pill">+ Add word</button><button id="packBtn" class="pill">📦 Word pack</button></div>
+ <div id="vpanel" hidden></div>
+ <div id="card"></div>
+ <div class="bar"><input id="vsearch" placeholder="Search words…" type="search"><select id="vfilter"><option value="all">All</option><option value="due">Due now</option><option value="new">New</option><option value="learning">Learning</option><option value="mastered">Mastered</option></select><select id="vmode" title="Review direction"><option value="es">Spanish → English</option><option value="en">English → Spanish</option><option value="mix">Mixed</option></select></div>
+ <ul id="words"></ul></section>
+<section id="grammar" class="tab"><div id="gView"></div></section>
 <section id="progress" class="tab"><div id="stats"></div><h2>Last 7 days (minutes)</h2><div id="chart"></div><h2>What I remember about you</h2><ul id="mem"></ul></section>
 <section id="settings" class="tab">
- <label>Tutor <select id="tutor"><option value="lucia">Lucía (warm, patient)</option><option value="mateo">Mateo (relaxed, funny)</option></select></label>
- <label>Level <select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select></label>
+ <div class="lbl">Your tutor <div id="avPick" class="avpick"></div></div>
+ <label>Level <select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></label>
  <label>Spanish variant <select id="variant"><option value="Spain (Castilian)">Spain (Castilian)</option><option value="Latin American (neutral)">Latin American</option></select></label>
  <label>Correction tone <select id="tone"><option value="soft">Soft</option><option value="balanced">Balanced</option><option value="strict">Strict</option></select></label>
  <label>English help <select id="english"><option value="often, explaining new words and grammar in short English">often (beginner)</option><option value="only when I am stuck">only when stuck</option><option value="never">never</option></select></label>
  <label>Tutor voice <select id="voiceMode"><option value="auto">Natural neural voice (free, via server)</option><option value="browser">Browser voice only</option><option value="off">Silent</option></select></label>
- <label>Speaking speed <select id="rate"><option value="-15%">Slow</option><option value="default">Normal</option><option value="+10%">Fast</option></select></label>
+ <label>Tutor voice speed <select id="speed"><option value="1">1× (normal)</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2× (fastest)</option></select></label>
  <label>Daily goal (minutes) <select id="goal"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
  <button id="resetAll" class="pill">Reset all progress</button>
 </section>
-</main><script src="lessons.js"></script><script src="app.js"></script><script src="pwa.js"></script></body></html>
+</main><script src="lessons.js"></script><script src="lessons-c.js"></script><script src="grammar.js"></script><script src="app.js"></script><script src="pwa.js"></script></body></html>

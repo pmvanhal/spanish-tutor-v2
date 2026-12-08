@@ -3,8 +3,8 @@ const http = require("http"), fs = require("fs"), path = require("path");
 let Edge = null; try { Edge = require("msedge-tts"); } catch { console.warn("msedge-tts not installed: using browser voices only (run npm install)."); }
 const KEY = process.env.ANTHROPIC_API_KEY, MODEL = process.env.MODEL || "claude-haiku-5-5", PORT = process.env.PORT || 3000, PASS = process.env.APP_PASSWORD;
 if (!KEY) console.warn("Set ANTHROPIC_API_KEY before starting.");
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
-const VOICES = new Set(["es-ES-ElviraNeural", "es-ES-AlvaroNeural", "es-ES-XimenaNeural", "es-MX-DaliaNeural", "es-MX-JorgeNeural"]);
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp" };
+const VOICES = new Set(["es-ES-ElviraNeural", "es-ES-AlvaroNeural", "es-ES-XimenaNeural", "es-MX-DaliaNeural", "es-MX-JorgeNeural", "es-MX-LarissaNeural", "es-MX-LibertoNeural"]);
 const json = (res, code, o) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
 const readBody = async req => { let b = ""; for await (const c of req) { b += c; if (b.length > 2e6) break; } return b; };
 
@@ -39,7 +39,7 @@ http.createServer(async (req, res) => {
     const text = (url.searchParams.get("text") || "").slice(0, 700), voice = url.searchParams.get("voice");
     if (!Edge || !text || !VOICES.has(voice)) return json(res, 503, { error: "tts unavailable" });
     try {
-      const audio = await Promise.race([tts(text, voice, url.searchParams.get("rate") || "default"), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 15000))]);
+      const audio = await Promise.race([tts(text, voice, /^(default|[+-]\d{1,3}%)$/.test(url.searchParams.get("rate") || "") ? url.searchParams.get("rate") : "default"), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 15000))]);
       if (!audio.length) throw new Error("empty audio");
       res.writeHead(200, { "content-type": "audio/mpeg", "cache-control": "private, max-age=86400" }); res.end(audio);
     } catch (e) { console.warn("tts failed:", e.message); json(res, 503, { error: "tts failed" }); }

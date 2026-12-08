@@ -11,10 +11,10 @@ const GASK = { id: "gp-ask", icon: "💬", title: "Grammar questions", goal: "As
 const byId = id => id === "free" ? FREE : id === "gp-ask" ? GASK : id.startsWith("gp:") ? grammarScenario(id.slice(3)) : SCENARIOS.find(s => s.id === id);
 // Photo avatars: [x%, y%] is the mouth position on the photo (for the speaking overlay).
 const TUTORS = {
-  sofia: { name: "Sofía", img: "avatars/sofia.webp", mouth: [50, 56], persona: "Sofía, a warm, patient female Spanish teacher", voice: { "Spain (Castilian)": "es-ES-ElviraNeural", "Latin American (neutral)": "es-MX-DaliaNeural" } },
-  valentina: { name: "Valentina", img: "avatars/valentina.webp", mouth: [50, 56], persona: "Valentina, a cheerful, energetic female Spanish teacher", voice: { "Spain (Castilian)": "es-ES-XimenaNeural", "Latin American (neutral)": "es-MX-LarissaNeural" } },
-  mateo: { name: "Mateo", img: "avatars/mateo.webp", mouth: [50, 54], persona: "Mateo, a relaxed, funny male Spanish teacher", voice: { "Spain (Castilian)": "es-ES-AlvaroNeural", "Latin American (neutral)": "es-MX-JorgeNeural" } },
-  diego: { name: "Diego", img: "avatars/diego.webp", mouth: [50, 55], persona: "Diego, a calm, thoughtful male Spanish teacher", voice: { "Spain (Castilian)": "es-ES-AlvaroNeural", "Latin American (neutral)": "es-MX-LibertoNeural" } } };
+  sofia: { name: "Sofía", img: "avatars/sofia.webp", mouth: [127, 142, 20], eyes: [[108, 94], [150, 94]], ew: 11, persona: "Sofía, a warm, patient female Spanish teacher", voice: { "Spain (Castilian)": "es-ES-ElviraNeural", "Latin American (neutral)": "es-MX-DaliaNeural" } },
+  valentina: { name: "Valentina", img: "avatars/valentina.webp", mouth: [123, 142, 19], eyes: [[105, 100], [155, 100]], ew: 11, persona: "Valentina, a cheerful, energetic female Spanish teacher", voice: { "Spain (Castilian)": "es-ES-XimenaNeural", "Latin American (neutral)": "es-MX-LarissaNeural" } },
+  mateo: { name: "Mateo", img: "avatars/mateo.webp", mouth: [125, 139, 16], eyes: [[105, 101], [142, 101]], ew: 9, persona: "Mateo, a relaxed, funny male Spanish teacher", voice: { "Spain (Castilian)": "es-ES-AlvaroNeural", "Latin American (neutral)": "es-MX-JorgeNeural" } },
+  diego: { name: "Diego", img: "avatars/diego.webp", mouth: [127, 140, 19], eyes: [[107, 98], [151, 98]], ew: 11, persona: "Diego, a calm, thoughtful male Spanish teacher", voice: { "Spain (Castilian)": "es-ES-AlvaroNeural", "Latin American (neutral)": "es-MX-LibertoNeural" } } };
 
 // ---------- State ----------
 let settings = Object.assign({ tutor: "sofia", speed: "1", level: "A1", variant: "Spain (Castilian)", tone: "balanced", english: "often, explaining new words and grammar in short English", voiceMode: "auto", rate: "default", goal: "10", hands: true }, load("settings", {}));
@@ -36,7 +36,32 @@ const speedRate = () => +settings.speed === 1 ? "default" : "+" + Math.round((se
 function renderAvPick() { $("#avPick").innerHTML = Object.entries(TUTORS).map(([k, t]) => `<button type="button" class="avopt ${k === settings.tutor ? "on" : ""}" data-k="${k}"><img src="${t.img}" alt="${t.name}" loading="lazy"><span>${t.name}</span></button>`).join(""); document.querySelectorAll(".avopt").forEach(b => b.onclick = () => { settings.tutor = b.dataset.k; save("settings", settings); setAvatar(); renderAvPick(); }); }
 $("#hands").checked = settings.hands; $("#hands").onchange = e => { settings.hands = e.target.checked; save("settings", settings); };
 $("#resetAll").onclick = () => { if (confirm("Delete all progress, vocab and memory on this device?")) { localStorage.clear(); location.reload(); } };
-function setAvatar() { const t = T(); $("#avImg").src = t.img; $("#avImg").alt = t.name; $("#mouthOv").style.left = t.mouth[0] + "%"; $("#mouthOv").style.top = t.mouth[1] + "%"; }
+let avSrc = null, avFor = "", avLevel = 0, avTarget = 0, avBlink = 0, avNextBlink = performance.now() + 2500, avCtx = null, avOut = null;
+function setAvatar() { const t = T(), key = settings.tutor; if (avFor === key && avSrc) return; avFor = key; avSrc = null; const im = new Image(); im.onload = () => { if (avFor !== key) return; const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, 256, 256); avSrc = x.getImageData(0, 0, 256, 256).data; const cv = $("#avCanvas"); avCtx = cv.getContext("2d"); avOut = avCtx.createImageData(256, 256); drawAvatar(0, 0, 0); }; im.src = t.img; }
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function drawAvatar(open, blink, now) { // photo warp: jaw drops with the audio level, lips part with a dark mouth + teeth; eyelids blink
+  if (!avSrc) return; const t = T(), [mx, my, hw] = t.mouth, d = open * hw * 0.62, src = avSrc, out = avOut.data, chin = hw * 1.9, sig = hw * 1.45;
+  out.set(src);
+  if (d > 0.15) for (let x = Math.max(0, mx - hw * 3 | 0); x < Math.min(256, mx + hw * 3); x++) { const wx = Math.exp(-(((x - mx) / sig) ** 2)); if (wx < 0.02) continue;
+    for (let y = my | 0; y < Math.min(255, my + chin * 1.5); y++) { const r = (y - my) / chin, p = smooth(0, 0.12, r) * (1 - smooth(0.5, 1.45, r)), sy = y - d * wx * p; if (sy < 0) continue; const y0 = sy | 0, f = sy - y0, i0 = (y0 * 256 + x) * 4, i1 = (Math.min(255, y0 + 1) * 256 + x) * 4, o = (y * 256 + x) * 4;
+      out[o] = src[i0] + (src[i1] - src[i0]) * f; out[o + 1] = src[i0 + 1] + (src[i1 + 1] - src[i0 + 1]) * f; out[o + 2] = src[i0 + 2] + (src[i1 + 2] - src[i0 + 2]) * f; } }
+  avCtx.putImageData(avOut, 0, 0);
+  if (d > 0.4) { const cy = my + d * 0.5, rx = hw * (0.55 + 0.25 * open), ry = Math.max(0.8, d * 0.5);
+    const gr = avCtx.createRadialGradient(mx, cy, 0, mx, cy, rx); gr.addColorStop(0, "rgba(48,8,16,.95)"); gr.addColorStop(0.7, "rgba(70,14,24,.9)"); gr.addColorStop(1, "rgba(70,14,24,0)");
+    avCtx.save(); avCtx.translate(mx, cy); avCtx.scale(1, ry / rx); avCtx.translate(-mx, -cy); avCtx.fillStyle = gr; avCtx.beginPath(); avCtx.arc(mx, cy, rx, 0, 7); avCtx.fill(); avCtx.restore();
+    if (open > 0.22) { avCtx.fillStyle = `rgba(246,240,232,${Math.min(.85, open * 1.3)})`; avCtx.beginPath(); avCtx.ellipse(mx, my + d * 0.16 + 0.6, rx * 0.62, Math.min(2.6, d * 0.2 + 0.4), 0, 0, 7); avCtx.fill(); }
+    if (open > 0.5) { avCtx.fillStyle = "rgba(190,80,92,.55)"; avCtx.beginPath(); avCtx.ellipse(mx, my + d * 0.85, rx * 0.5, d * 0.17 + 0.3, 0, 0, 7); avCtx.fill(); } }
+  if (blink > 0.04) for (const [ex, ey] of t.eyes) { const ew = t.ew, i = (((ey + ew * 1.15) | 0) * 256 + (ex | 0)) * 4, col = `rgb(${src[i]},${src[i + 1]},${src[i + 2]})`, ry = ew * 0.5 * blink;
+    avCtx.fillStyle = col; avCtx.beginPath(); avCtx.ellipse(ex, ey, ew * 0.98, ry + 0.5, 0, 0, 7); avCtx.fill();
+    if (blink > 0.55) { avCtx.strokeStyle = "rgba(30,16,10,.55)"; avCtx.lineWidth = 1.1; avCtx.beginPath(); avCtx.ellipse(ex, ey + ry * 0.2, ew * 0.95, ry * 0.5, 0, 0.1 * Math.PI, 0.9 * Math.PI); avCtx.stroke(); } }
+  const el = $("#avCanvas").style, n = (now || 0) / 1000; el.transform = `translateY(${(open * 1.2 + Math.sin(n * 1.3) * 0.5).toFixed(2)}px) rotate(${(Math.sin(n * 0.8) * 0.5 + Math.sin(n * 3.1) * open * 0.9).toFixed(2)}deg) scale(${(1.02 + open * 0.012).toFixed(4)})`;
+}
+function avTick(now) { requestAnimationFrame(avTick); if (!avSrc || !$("#session").classList.contains("on")) return;
+  if (now > avNextBlink && !avBlink) { avBlink = now; avNextBlink = now + 2200 + Math.random() * 3500; }
+  let b = 0; if (avBlink) { const p = (now - avBlink) / 170; if (p >= 1) avBlink = 0; else b = p < 0.5 ? p * 2 : (1 - p) * 2; }
+  avLevel += (avTarget - avLevel) * (avTarget > avLevel ? 0.6 : 0.3); const o = avLevel < 0.03 ? 0 : Math.pow(avLevel, 0.75);
+  drawAvatar(o, b, now); }
+requestAnimationFrame(avTick);
 
 // ---------- Home ----------
 function minutesToday() { return Math.round((stats.days[today()] || 0) / 60); }
@@ -77,16 +102,12 @@ const parse = raw => { try { return JSON.parse(raw.slice(raw.indexOf("{"), raw.l
 
 // ---------- Avatar + audio ----------
 let actx, analyser, audioEl, mouthRaf, speaking = false, fallbackTimer;
-function setMouth(open) { // open 0..1: subtle zoom + glow + soft lip overlay on the photo
-  const o = Math.max(0, Math.min(1, open)), av = $("#avatar");
-  $("#avImg").style.transform = `scale(${(1 + o * 0.03).toFixed(4)}) translateY(${(o * 0.6).toFixed(2)}px)`;
-  const m = $("#mouthOv").style; m.height = (1.5 + o * 5).toFixed(1) + "%"; m.opacity = o < 0.05 ? 0 : Math.min(0.38, 0.1 + o * 0.35).toFixed(2);
-  av.style.setProperty("--glow", (o * 26).toFixed(1) + "px"); }
+function setMouth(open) { avTarget = Math.max(0, Math.min(1, open)); $("#avatar").style.setProperty("--glow", (avTarget * 18).toFixed(1) + "px"); if (!open) avLevel = Math.min(avLevel, 0.1); }
 function status(t, cls) { $("#status").textContent = t; $("#avatar").classList.toggle("listening", cls === "listen"); }
 function stopSpeaking() { speaking = false; clearInterval(fallbackTimer); cancelAnimationFrame(mouthRaf); if (audioEl) { audioEl.pause(); audioEl.src = ""; } window.speechSynthesis?.cancel(); setMouth(0); }
 function lipSyncAudio() {
   const buf = new Uint8Array(analyser.fftSize);
-  const tick = () => { analyser.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) sum += (v - 128) ** 2; setMouth(Math.min(1, Math.sqrt(sum / buf.length) / 40)); mouthRaf = requestAnimationFrame(tick); };
+  const tick = () => { analyser.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) sum += (v - 128) ** 2; setMouth(Math.min(1, Math.sqrt(sum / buf.length) / 28)); mouthRaf = requestAnimationFrame(tick); };
   tick();
 }
 async function speak(text) { // resolves when finished (or immediately if silent / interrupted)

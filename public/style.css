@@ -60,3 +60,5 @@ label{display:block;margin:12px 0}label select{display:block;margin-top:4px;widt
 .gex{list-style:none;padding:0}.gex li{padding:8px 0;border-bottom:1px solid var(--line)}.gex small{color:var(--mut)}
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.q p{margin:0 0 8px;font-weight:600}.opts{display:flex;flex-wrap:wrap;gap:6px}.opts button.ok{background:#30a46c;color:#fff;border-color:#30a46c}.opts button.bad{background:#e5484d;color:#fff;border-color:#e5484d}.gres{margin:10px 0;font-weight:600}
 @media(max-width:480px){.vstats{grid-template-columns:repeat(3,1fr)}.vw{font-size:26px}}
+
+#avatar.photo canvas{width:100%;height:100%;display:block;transform-origin:50% 60%;will-change:transform}#mouthOv{display:none}

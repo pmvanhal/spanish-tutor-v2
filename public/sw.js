@@ -1,5 +1,5 @@
 // Caches only the static app shell. /api/* (chat + voice) always goes straight to the network.
-const CACHE = "tutor-shell-v2";
+const CACHE = "tutor-shell-v3";
 const SHELL = ["/", "/style.css", "/app.js", "/lessons.js", "/lessons-c.js", "/grammar.js", "/avatars/sofia.webp", "/avatars/valentina.webp", "/avatars/mateo.webp", "/avatars/diego.webp", "/pwa.js", "/manifest.json", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

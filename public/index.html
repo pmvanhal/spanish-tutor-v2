@@ -10,7 +10,7 @@
 </section>
 <section id="session" class="tab">
  <div class="stage">
-  <div id="avatar" class="photo" aria-label="Tutor"><img id="avImg" alt="" width="256" height="256"><div id="mouthOv"></div></div>
+  <div id="avatar" class="photo" aria-label="Tutor"><canvas id="avCanvas" width="256" height="256"></canvas></div>
   <div class="status" id="status">Ready</div>
  </div>
  <div class="sbar"><button id="back" title="Leave">←</button><span id="sTitle"></span><label class="sw"><input type="checkbox" id="hands" checked> hands-free</label><select id="speedQ" class="spd" title="Voice speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select><button id="end" class="pill">End &amp; feedback</button></div>
@@ -37,7 +37,7 @@
  <label>English help <select id="english"><option value="often, explaining new words and grammar in short English">often (beginner)</option><option value="only when I am stuck">only when stuck</option><option value="never">never</option></select></label>
  <label>Tutor voice <select id="voiceMode"><option value="auto">Natural neural voice (free, via server)</option><option value="browser">Browser voice only</option><option value="off">Silent</option></select></label>
  <label>Tutor voice speed <select id="speed"><option value="1">1× (normal)</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2× (fastest)</option></select></label>
- <label>Daily goal (minutes) <select id="goal"><option>5</option><option>10</option><option>15</option><option>20</option></select></label>
+ <label>Daily goal (minutes) <select id="goal"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></label>
  <button id="resetAll" class="pill">Reset all progress</button>
 </section>
 </main><script src="lessons.js"></script><script src="lessons-c.js"></script><script src="grammar.js"></script><script src="app.js"></script><script src="pwa.js"></script></body></html>
